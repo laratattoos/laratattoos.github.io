@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#16100f; --panel:#1c1412; --ink:#f9eee8; --mut:#9b8a82; --line:#352722; --line2:#5b453d; --soft:#20161a; --ac:#ffb08a; --on:#1f0f08;
+  --bg:#16100f; --panel:#1c1412; --ink:#f9eee8; --mut:#9b8a82; --line:#352722; --line2:#5b453d; --soft:#1c1b15; --ac:#a3a390; --on:#14140e;
   --serif:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -98,8 +98,8 @@ input:focus,textarea:focus{outline:0;border-color:var(--ink)}
 .tab.on{color:var(--ink);border-color:var(--ink)}
 svg.map{height:min(54vh,430px);width:auto;max-width:100%;display:block}
 .zn{fill:transparent;stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s,stroke .15s}
-.zn:hover{fill:rgba(255,176,138,.1)}
-.zn.on{fill:rgba(255,176,138,.3);stroke:var(--ac)}
+.zn:hover{fill:rgba(163,163,144,.1)}
+.zn.on{fill:rgba(163,163,144,.3);stroke:var(--ac)}
 .dec{fill:transparent;stroke:#3d2e29;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
 .cap{min-height:22px;font-family:var(--serif);font-weight:500;font-size:16px;color:var(--ink);text-align:center;margin:6px 0 10px}
 
@@ -128,19 +128,19 @@ pre{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--soft);bord
 /* banner Black Friday */
 .step>*{position:relative;z-index:1}
 .wbg{position:absolute!important;right:-46px;top:150px;width:250px;height:330px;z-index:0!important;pointer-events:none}
-.bf{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 90% 0%,rgba(255,176,138,.28),#1f1412 62%);border:1px solid #8b5440;box-shadow:0 0 32px rgba(255,176,138,.24);color:#f9eee8;padding:22px 20px 18px;margin:10px 0 0}
-.bf:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(255,176,138,.4);pointer-events:none}
+.bf{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 90% 0%,rgba(163,163,144,.28),#1f1412 62%);border:1px solid #8b5440;box-shadow:0 0 32px rgba(163,163,144,.24);color:#f9eee8;padding:22px 20px 18px;margin:10px 0 0}
+.bf:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(163,163,144,.4);pointer-events:none}
 .bf>*{position:relative;z-index:1}
 .bfart{position:absolute!important;right:-6px;top:-4px;width:170px;height:140px;z-index:0!important;pointer-events:none}
-.pill{display:inline-block;background:#ffb08a;color:#1f0f08;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px}
+.pill{display:inline-block;background:#a3a390;color:#1f0f08;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px}
 .bft{margin:12px 0 18px;font-weight:700;font-size:clamp(40px,11vw,54px);line-height:1;letter-spacing:-.035em}
-.bfg{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,176,138,.28)}
+.bfg{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(163,163,144,.28)}
 .bfg div{padding:14px 8px 4px 0}
-.bfg div+div{border-left:1px solid rgba(255,176,138,.28);padding-left:14px}
-.bfg b{display:block;font-weight:700;font-size:clamp(32px,9vw,42px);line-height:1;letter-spacing:-.03em;color:#ffb08a}
+.bfg div+div{border-left:1px solid rgba(163,163,144,.28);padding-left:14px}
+.bfg b{display:block;font-weight:700;font-size:clamp(32px,9vw,42px);line-height:1;letter-spacing:-.03em;color:#a3a390}
 .bfg span{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(249,238,232,.72);line-height:1.4;font-weight:500}
 .bfn{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:rgba(249,238,232,.72)}
-.bfn b{color:#ffb08a;font-weight:600}
+.bfn b{color:#a3a390;font-weight:600}
 
 /* desktop: painel editorial à esquerda */
 @media (min-width:920px){
@@ -189,7 +189,7 @@ pre{white-space:pre-wrap;font:inherit;font-size:13px;background:var(--soft);bord
 .ck input{width:24px;height:24px;min-width:24px;margin:0}
 .ck input:checked::after{left:8px;top:3px;width:6px;height:12px}
 .tabs{gap:14px}.tab{padding:12px 10px;font-size:12px;letter-spacing:.14em}
-.zn{stroke:#8a6d61}
+.zn{stroke:#7d7d6c}
 .lado{fill:var(--mut);font-size:9px;text-anchor:middle}
 .go.off{opacity:.5;pointer-events:auto;cursor:pointer}
 .nota{border-left:2px solid var(--ac);padding:2px 0 2px 14px;margin:14px 0 0;font-size:14.5px;color:#d9c7be}
@@ -284,7 +284,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 </style>
 </head>
 <body>
-<noscript><p style="padding:24px">Para pedir seu orçamento, chame a Lara no <a style="color:#ffb08a" href="https://wa.me/5547992598121">WhatsApp</a>.</p></noscript>
+<noscript><p style="padding:24px">Para pedir seu orçamento, chame a Lara no <a style="color:#a3a390" href="https://wa.me/5547992598121">WhatsApp</a>.</p></noscript>
 <div class="app" id="app">
   <div class="mem" id="mem" aria-hidden="true"></div>
   <aside class="side">
@@ -400,7 +400,7 @@ function flowerPath(cx,cy,r){
     d+="M"+cx+" "+cy+" Q"+(x+nx)+" "+(y+ny)+" "+(cx+Math.cos(a)*r*1.5)+" "+(cy+Math.sin(a)*r*1.5)+" Q"+(x-nx)+" "+(y-ny)+" "+cx+" "+cy+" ";}
   return d;
 }
-function artSvg(w,h,paths,op){return '<svg viewBox="0 0 '+w+' '+h+'" fill="none" stroke="#ffb08a" stroke-opacity="'+op+'" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%" aria-hidden="true">'+paths+"</svg>"}
+function artSvg(w,h,paths,op){return '<svg viewBox="0 0 '+w+' '+h+'" fill="none" stroke="#a3a390" stroke-opacity="'+op+'" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%" aria-hidden="true">'+paths+"</svg>"}
 var ART_BG=artSvg(230,300,fernPath(60,290,170,20,70,120,13,46)+flowerPath(150,40,12)+starPath(30,90,7)+starPath(205,150,5)+starPath(190,250,6),.17);
 var ART_B=artSvg(170,130,fernPath(10,120,150,10,20,40,9,26)+starPath(165,95,6)+starPath(130,120,4),.5);
 

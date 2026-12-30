@@ -349,6 +349,7 @@ var CONFIG = {
   cidades:  ["Florianópolis","Jaraguá do Sul"],
   periodos: ["Manhã","Tarde","Noite","Sou flexível"],
   prazos:   ["Este mês","Nos próximos 2 meses","Sem pressa","Tenho uma data em mente"],
+  novidades: "Quero receber novidades, flashes e ofertas da Lara, inclusive em anúncios no Instagram. (opcional)",
   consentimentos: [
     "Entendo que o agendamento só é confirmado com o pagamento de 10% de sinal."
   ]
@@ -371,7 +372,7 @@ function zapFull(){return "+55 "+st.zap.trim()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pad(n){return (n<10?"0":"")+n}
 
-var st = {nome:"",zap:"",email:"",ig:"",tats:[],primeira:"",cobertura:"",cidade:"",periodo:"",prazo:"",data:"",ck:[false],view:"front"};
+var st = {nome:"",zap:"",email:"",ig:"",tats:[],primeira:"",cobertura:"",cidade:"",periodo:"",prazo:"",data:"",ck:[false],nov:false,view:"front"};
 var idx = 0, attempted = false;
 
 function blank(){return {ideia:"",estilos:[],refs:false,zonas:[],tamanho:"",cor:""}}
@@ -633,7 +634,7 @@ function buildSteps(){
   S.push({id:"final",final:true,check:function(){return ""},render:function(){
     var onde={Nome:"dados",WhatsApp:"dados",Instagram:"dados","E-mail":"dados",Ideia:"ideia0",Estilo:"ideia0",Local:"local0",Tamanho:"tam0","Primeira tattoo":"sobre","Cobertura/reforma":"sobre"};
     var rows=summaryRows().map(function(r){return '<button type="button" data-go="'+(onde[r[0]]||"quando")+'" aria-label="Editar '+esc(r[0])+": "+esc(r[1])+'"><span>'+esc(r[0])+"</span><span>"+esc(r[1])+"</span></button>"}).join("");
-    var ck=CONFIG.consentimentos.map(function(t,i){return '<label class="ck"><input type="checkbox" data-ck="'+i+'"'+(st.ck[i]?" checked":"")+'><span>'+esc(t)+"</span></label>"}).join("");
+    var ck=CONFIG.consentimentos.map(function(t,i){return '<label class="ck"><input type="checkbox" data-ck="'+i+'"'+(st.ck[i]?" checked":"")+'><span>'+esc(t)+"</span></label>"}).join("")+'<label class="ck"><input type="checkbox" data-nov="1"'+(st.nov?" checked":"")+"><span>"+esc(CONFIG.novidades)+"</span></label>";
     return '<p class="eyebrow">Revisão</p><h2>Tudo <em>certo?</em></h2><p class="lead">Confira o resumo. Para mudar algo, é só tocar na linha.</p><div class="sum">'+rows+"</div>"+ck+'<p class="falta" id="falta" role="alert"></p>'+
       '<div class="wa"><a class="go off" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a></div>'+
       '<p class="hint" id="dica">O WhatsApp da Lara abre com a mensagem pronta. É só tocar em enviar.</p>'+
@@ -668,6 +669,7 @@ function message(){
   L.push("","*Primeira tattoo:* "+st.primeira,"*Cobertura/reforma:* "+st.cobertura+(antiga()?" (vou mandar foto da tattoo atual)":""));
   L.push("","*Cidade:* "+st.cidade,"*Período:* "+st.periodo,"*Prazo:* "+prazoTxt());
   L.push("","Entendo que o agendamento só é confirmado com o pagamento de 10% de sinal.");
+  if(st.nov)L.push("Quero receber novidades da Lara.");
   return L.join("\n");
 }
 function updateFinal(){
@@ -733,6 +735,7 @@ $("#stage").addEventListener("input",function(e){
 /* checkboxes */
 $("#stage").addEventListener("change",function(e){
   var el=e.target; if(el.type!=="checkbox")return;
+  if(el.dataset.nov){st.nov=el.checked;updateFinal();return}
   if(el.dataset.ck!=null){st.ck[+el.dataset.ck]=el.checked;updateFinal();return}
   if(el.dataset.k==="refs")st.tats[+el.dataset.t].refs=el.checked;
 });
@@ -799,7 +802,7 @@ function flatData(){
     o[n+"ideia"]=T?T.ideia.trim():"";o[n+"estilo"]=T?T.estilos.join(", "):"";o[n+"local"]=T?zonasTxt(T):"";
     o[n+"tamanho"]=T?T.tamanho:"";o[n+"cor"]=T?T.cor:"";o[n+"referencias_whatsapp"]=T&&T.refs?"sim":"";}
   o.primeira_tattoo=st.primeira;o.cobertura_reforma=st.cobertura;o.cidade=st.cidade;o.periodo=st.periodo;o.prazo=prazoTxt();
-  o.vale_para="";o.vale_valor="";o.mensagem=message();
+  o.vale_para="";o.vale_valor="";o.mensagem=message();o.aceita_novidades=st.nov?"sim":"não";
   return o;
 }
 function sendSheet(){
